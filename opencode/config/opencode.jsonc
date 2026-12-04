@@ -37,8 +37,10 @@
     {"action": "edit", "resource": "~/miniconda3/*", "effect": "ask"}
   ],
   "policies": [
+    {"action": "tool.use", "resource": "shell:git add *", "effect": "deny"},
     {"action": "tool.use", "resource": "shell:git checkout *", "effect": "deny"},
     {"action": "tool.use", "resource": "shell:git clean *", "effect": "deny"},
+    {"action": "tool.use", "resource": "shell:git commit *", "effect": "deny"},
     {"action": "tool.use", "resource": "shell:git reset *", "effect": "deny"},
     {"action": "tool.use", "resource": "shell:git restore *", "effect": "deny"},
     {"action": "tool.use", "resource": "shell:git stash *", "effect": "deny"}

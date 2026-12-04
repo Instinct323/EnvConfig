@@ -64,6 +64,7 @@
 - package: 保留 stub package 提示，忽略 `pandas`、`scipy`
 - package: 用 `try-except` 导入可选依赖；导入失败时，跳过或赋值为 `None`
 - style: 将 `object`、`type` 字符串化时提供 `__str__`、`__repr__` 或 `__format__`
+- style: `dataclass` 不使用 `eq=False`、`repr=False` 等参数；运行时创建的实例属性无需预先声明
 - style: 使用 `<arg>: <type> = None` 代替 `<arg>: <type> | None = None`，省略 `-> None`
 - syntax: 存在 Ruff 配置时，每次修改 Python 代码后必须运行 `ruff check`
 

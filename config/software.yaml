@@ -8,7 +8,6 @@ Essential:
 Remote:
   ToDesk: https://www.todesk.com/
   uuyc: https://uuyc.163.com/
-  XiangRiKui: https://sunlogin.oray.com/
 
 Tencent:
   QQ: https://im.qq.com/index/
@@ -23,9 +22,9 @@ Programming:
   # Sharelatex: https://blog.csdn.net/yitingren5764/article/details/121377630
   MiniConda: https://www.anaconda.com/docs/getting-started/miniconda/install
   Visual Studio: https://visualstudio.microsoft.com/zh-hans/
+  VSCode: https://code.visualstudio.com/
 
 File:
-  Adobe: https://www.yuque.com/yihulaojiu-gsfg9/zz2qv5/boe117axkcecw77
   ArtCraft: https://getartcraft.com/apps
   Capcut: https://www.capcut.cn/
   Filee: https://filee.sh/zh-cn/
@@ -47,14 +46,6 @@ Configuration:
       "https://dockerpull.com"
     ]
 
-  Excel2LaTeX: https://www.ctan.org/tex-archive/support/excel2latex
-
-  # Memory-Settings
-  # Registry: run.processes.with.pty = False
-  JetBrains-plugins: [
-    "GitHub Copilot", "GLB Viewer", "Markdown Editor", "PDF Viewer", "TeXiFy-IDEA", "Translation"
-  ]
-
   Nice-fonts: [
     "Cambria Math", "Candara", "Dubai", "Footlight MT Light", "Times New Roman"
   ]
@@ -66,7 +57,6 @@ Configuration:
 
   # WebDAV: https://infini-cloud.net/en/index.html
   Zotero-plugins: [
-    # "https://github.com/yilewang/llm-for-zotero"
     "https://github.com/retorquere/zotero-better-bibtex",
     "https://github.com/northword/zotero-format-metadata",
     "https://github.com/windingwind/zotero-pdf-translate",
