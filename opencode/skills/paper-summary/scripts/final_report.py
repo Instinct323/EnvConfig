@@ -1,8 +1,9 @@
 import argparse
+import sys
 
 from registry import Registry
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Initialize the registry")
     parser.add_argument("id", type=str, help="Registry ID")
     args = parser.parse_args()
@@ -12,4 +13,4 @@ if __name__ == '__main__':
 
     except Exception as e:
         print(f"Error: {e}")
-        exit(1)
+        sys.exit(1)

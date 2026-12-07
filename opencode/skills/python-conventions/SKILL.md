@@ -1,0 +1,44 @@
+---
+name: python-conventions
+description: 编写、修改或审查 Python 代码时使用，检查代码是否符合用户的编程约定，包括代码风格检查和实现后核验。
+---
+
+# Python 约定检查
+
+遵循适用的 `AGENTS.md` 和项目配置；不为风格改变行为。
+
+## 检查清单
+
+- [ ] brief: 入口逻辑直接写在 `if __name__ == "__main__"` 下
+- [ ] brief: 修复未解析的引用（unresolved reference），`optimizer` 除外
+- [ ] brief: 不定义新的异常类型，而是使用内置的、第三方库的
+- [ ] brief: 可选依赖的类型注解使用字符串前向引用；不单为消除静态检查错误引入 `Protocol`，也不在运行时改写 `__annotations__`
+- [ ] brief: 简短条件分支若仅含一条简单语句，保持 `if condition: statement` 单行形式
+- [ ] comment: 多行 docstring 使用 Sphinx 风格；说明参数用 `:param name:`，说明返回值用 `:return:`
+- [ ] package: 保留 stub package 提示，忽略 `pandas`、`scipy`
+- [ ] package: 仅在用户明确要求时使用 `try-except` 导入依赖；导入失败时，跳过或赋值为 `None`
+- [ ] style: 长代码按逻辑分块，块之间用空行分隔，每块至少 3 行
+- [ ] style: 将 `object`、`type` 字符化时提供 `__str__`、`__repr__` 或 `__format__`
+- [ ] style: `dataclass` 不使用 `eq=False`、`repr=False` 等参数；运行时创建的实例属性无需预先声明
+- [ ] syntax: 存在 Ruff 配置时，每次修改 Python 代码后必须运行 `ruff check`
+
+## 脚本检查
+
+```bash
+python <skill-dir>/scripts/check_conventions.py <path> [<path> ...]
+```
+
+脚本递归检查目录内所有 `*.py`，不读取 ignore 配置；建议指定源码目录。脚本不覆盖所有规则，需结合人工检查和 Ruff。
+
+规则及脚本覆盖范围：
+
+- `PC001`：不定义 `main` 函数。
+- `PC002`：禁止仅关键字参数；不检查 lambda。
+- `PC003`：省略 `-> None`。
+- `PC004`：使用 `<arg>: <type> = None` 代替 `<arg>: <type> | None = None`；不解析字符串注解、别名或 `Optional`。
+- `PC005`：单行 docstring 写成 `""" 简述。 """`；仅检查非空 docstring。
+- `PC006`：不使用 `if TYPE_CHECKING` 分支；检查 `TYPE_CHECKING` 和 `typing.TYPE_CHECKING`，别名或名称遮蔽需人工确认。
+
+## 结果
+
+仅审查时不修改文件；报告问题位置、规则和建议，以及失败或未核验的检查。

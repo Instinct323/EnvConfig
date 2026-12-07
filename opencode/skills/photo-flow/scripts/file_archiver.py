@@ -23,7 +23,7 @@ class FileArchiver:
                  file_fmt: str = "%i-%n",
                  reverse: bool = False):
         txt_cfg = Path(txt_cfg)
-        assert txt_cfg.is_file(), "Invalid configuration file."
+        if not txt_cfg.is_file(): raise FileNotFoundError("Invalid configuration file.")
         self.dst = Path(dst) / f"{__class__.__name__}-{time.strftime('%Y%m%d%H%M%S')}"
         self.dst.mkdir(parents=True)
         self.files: list[Path] = []
@@ -49,7 +49,7 @@ class FileArchiver:
             else:
                 f = root / line
                 self.files.append(f) if f.is_file() else (
-                    print(f"File \"{txt_cfg}\", line {i + 1}: \"{f}\" does not exist."))
+                    print(f'File "{txt_cfg}", line {i + 1}: "{f}" does not exist.'))
 
 
 if __name__ == "__main__":

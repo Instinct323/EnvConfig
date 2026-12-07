@@ -11,7 +11,7 @@ from tqdm import tqdm
 def star_trails_video(src: Iterable[np.ndarray],
                       decay: float = 0.99,
                       agg_fun: Callable = np.maximum):
-    assert 0 < decay <= 1
+    if not 0 < decay <= 1: raise ValueError("decay must be greater than 0 and at most 1")
     src = iter(tqdm(src))
 
     cur = next(src)

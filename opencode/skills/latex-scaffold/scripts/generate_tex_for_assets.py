@@ -20,7 +20,7 @@ def generate_tex(src: Path):
     print(f"Generated: {dst}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path, help="Root directory of the LaTeX project")
     args = parser.parse_args()
@@ -28,7 +28,7 @@ if __name__ == '__main__':
     # assets
     os.chdir(args.root)
     ASSETS = Path("assets")
-    assert ASSETS.exists(), f"`{ASSETS.resolve()}` does not exist"
+    if not ASSETS.exists(): raise FileNotFoundError(f"`{ASSETS.resolve()}` does not exist")
 
     # figure
     for pat in ("*.png", "*.jpg"):

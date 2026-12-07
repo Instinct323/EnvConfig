@@ -65,7 +65,8 @@ class Puzzle:
     def parse_material(self, material):
         if material:
             material = [folder for folder in material.iterdir() if folder.is_dir()]
-            assert len(material) == len(self.cells), f"The number of material packs should be {len(self.cells)}"
+            if len(material) != len(self.cells):
+                raise ValueError(f"The number of material packs should be {len(self.cells)}")
             w = self.stride - 2 * self.pad_size[0]
             for i in np.arange(len(material)):
                 orders = iter(NumString())

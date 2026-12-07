@@ -36,9 +36,9 @@ class Registry:
 
         # initialize
         if init_keys:
-            assert not self.file.exists(), f"{self.file} already exists"
+            if self.file.exists(): raise FileExistsError(f"{self.file} already exists")
             self.file.parent.mkdir(parents=True, exist_ok=True)
-            self.data = {k: {f: "" for f in self.FIELD_SOURCE + self.FIELD_RESULT} for k in init_keys}
+            self.data = {k: dict.fromkeys(self.FIELD_SOURCE + self.FIELD_RESULT, "") for k in init_keys}
             load_dump_json(self.file, self.data)
         else:
             self.data = load_dump_json(self.file)
@@ -96,6 +96,6 @@ class Registry:
             print("Multiple reports found, please add a `Cross-Comparison` section for comparative analysis.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     registry = Registry("0", init_keys=["test", "test2"])
     registry.check_fields(registry.FIELD_SOURCE)

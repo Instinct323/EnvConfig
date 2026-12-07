@@ -19,7 +19,7 @@ def make_blurred_border(src: np.ndarray,
         s1 = src_size[1] / np.array((aspect_ratio, 1))
         s2 = src_size[0] * np.array((1, aspect_ratio))
         img_size = int_round(max((s1, s2), key=np.prod))
-    assert np.all(img_size), "No target size specified."
+    if not np.all(img_size): raise ValueError("No target size specified.")
     rs = np.sort(img_size / src_size)
     fg_size = int_round(rs[0] * src_size)
     fg = cv2.resize(src, fg_size)

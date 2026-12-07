@@ -2,39 +2,41 @@
 
 import argparse
 import json
-import os
+import subprocess
+from collections import UserDict
 from pathlib import Path
 
 
 def execute(cmd, check=True):
-    ret = print("\033[32m\033[1m" + cmd + "\033[0m") or os.system(cmd)
+    print("\033[32m\033[1m" + " ".join(cmd) + "\033[0m")
+    ret = subprocess.run(cmd, check=False).returncode
     if check and ret: raise OSError("Fail to execute")
     return ret
 
 
-class UserCfg(dict):
+class UserCfg(UserDict):
     registered = {"name", "passwd", "email"}
 
     def __init__(self, file):
-        with open(file, "r") as f:
+        with open(file) as f:
             super().__init__(json.load(f))
         # Check if all keys are registered
         for k, v in self.items():
-            assert k in self.registered, f"Invalid key {k}."
-            assert v, f'Empty value for "{k}".'
+            if k not in self.registered: raise ValueError(f"Invalid key {k}.")
+            if not v: raise ValueError(f'Empty value for "{k}".')
 
     def generate(self):
         # git
-        execute("git config --global credential.helper store")
-        execute(f"git config --global user.name {self['name']}")
-        execute(f"git config --global user.email {self['email']}")
+        execute(["git", "config", "--global", "credential.helper", "store"])
+        execute(["git", "config", "--global", "user.name", self["name"]])
+        execute(["git", "config", "--global", "user.email", self["email"]])
         # ssh
         file = Path.home() / ".ssh/id_rsa"
-        execute(f"ssh-keygen -t rsa -C {self['email']} -N {self['passwd']} -f {file}")
+        execute(["ssh-keygen", "-t", "rsa", "-C", self["email"], "-N", self["passwd"], "-f", str(file)])
         # ssh-copy-id <user>@<host>
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("json", type=str)
     args = parser.parse_args()

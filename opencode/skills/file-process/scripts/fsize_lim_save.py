@@ -11,7 +11,7 @@ import supervision as sv
 def fsize_lim_save(img: np.ndarray, file: Path, fsize: int = 2 ** 20, eps: float = 1e-3, max_iter: int = 100):
     cv2.imwrite(str(file), img)
     org = file.stat().st_size
-    assert fsize < org, f"File size is already less than the target size: {org}"
+    if not fsize < org: raise ValueError(f"File size is already less than the target size: {org}")
 
     capa_tar = 1 - eps / 2
     r_img = fsize * capa_tar / org
