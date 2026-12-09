@@ -20,8 +20,8 @@ chmod +x scripts/*.bash
 安装插件：
 
 ```bash
-# oh-my-opencode-slim
-bunx oh-my-opencode-slim@latest install --background-subagents=yes --no-tui
+# omo-slim
+bunx oh-my-opencode-slim@latest install --no-tui
 ```
 
 ## Optional Setup
