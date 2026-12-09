@@ -11,7 +11,7 @@
     },
     "myconfig": {
       "description": "按照 EnvConfig 仓库指南配置 OpenCode 环境",
-      "template": "将仓库 https://github.com/Instinct323/EnvConfig.git 克隆到 /tmp/opencode/ 下新建的独立临时目录，阅读并按照其中的 opencode/config-guide.md 配置当前环境，保留已有的其他配置。配置完成后删除本次克隆的临时目录，并汇报配置与验证结果。"
+      "template": "将仓库 https://github.com/Instinct323/EnvConfig.git 克隆到 /tmp/opencode/ 下新建的独立临时目录，阅读并按照其中的 opencode/config-guide.md 配置当前环境。配置完成后删除本次克隆的临时目录，并汇报配置与验证结果。"
     },
     "optimize": {
       "description": "实测定位性能瓶颈，优化代码性能",
@@ -34,7 +34,7 @@
     {"action": "external_directory", "resource": "/tmp/*", "effect": "allow"},
     {"action": "external_directory", "resource": "~/miniconda3/*", "effect": "allow"},
     {"action": "external_directory", "resource": "~/.config/opencode/*", "effect": "allow"},
-    {"action": "external_directory", "resource": "~/.local/share/opencode/shell/*", "effect": "allow"},
+    {"action": "external_directory", "resource": "~/.local/share/opencode/*", "effect": "allow"},
     {"action": "read", "resource": "~/.config/opencode/service.json", "effect": "ask"},
     {"action": "read", "resource": "~/.local/share/opencode/account.json", "effect": "deny"},
     {"action": "read", "resource": "~/.local/share/opencode/auth.json", "effect": "deny"},

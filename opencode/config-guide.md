@@ -10,25 +10,21 @@ git clone https://github.com/Instinct323/EnvConfig.git
 
 将仓库中 `opencode/config/opencode.jsonc` 的配置合并到 `~/.config/opencode/opencode.jsonc`，保留已有的其他配置；如果目标文件不存在，则直接复制该文件。
 
-进入仓库的 `opencode/` 目录，运行以下命令安装：
+进入仓库的 `opencode/` 目录，安装项目资源：
 
 ```bash
 chmod +x scripts/*.bash
 ./scripts/init-opencode.bash
 ```
 
-## Optional Setup
-
-### Plugins & Tools
-
-你可以根据需要安装以下插件和工具：
+安装插件：
 
 ```bash
 # oh-my-opencode-slim
 bunx oh-my-opencode-slim@latest install --background-subagents=yes --no-tui
-# paseo
-npm install -g @getpaseo/cli
 ```
+
+## Optional Setup
 
 ### MCP Integrations
 
