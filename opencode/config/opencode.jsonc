@@ -33,12 +33,19 @@
   "permissions": [
     {"action": "external_directory", "resource": "/tmp/*", "effect": "allow"},
     {"action": "external_directory", "resource": "~/miniconda3/*", "effect": "allow"},
+    {"action": "edit", "resource": "~/miniconda3/*", "effect": "ask"},
+
     {"action": "external_directory", "resource": "~/.config/opencode/*", "effect": "allow"},
-    {"action": "external_directory", "resource": "~/.local/share/opencode/*", "effect": "allow"},
     {"action": "read", "resource": "~/.config/opencode/service.json", "effect": "ask"},
+
+    {"action": "external_directory", "resource": "~/.local/share/opencode/*", "effect": "allow"},
     {"action": "read", "resource": "~/.local/share/opencode/account.json", "effect": "deny"},
     {"action": "read", "resource": "~/.local/share/opencode/auth.json", "effect": "deny"},
-    {"action": "edit", "resource": "~/miniconda3/*", "effect": "ask"}
+
+    {"action": "external_directory", "resource": "~/.paseo/uploads/*", "effect": "allow"},
+    {"action": "external_directory", "resource": "~/.paseo/paseo-attachments/*", "effect": "allow"},
+    {"action": "read", "resource": "~/.paseo/uploads/*", "effect": "allow"},
+    {"action": "read", "resource": "~/.paseo/paseo-attachments/*", "effect": "allow"}
   ],
   "policies": [
     {"action": "tool.use", "resource": "shell:git add *", "effect": "deny"},

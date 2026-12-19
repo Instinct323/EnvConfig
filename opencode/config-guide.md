@@ -23,18 +23,3 @@ chmod +x scripts/*.bash
 # omo-slim
 bunx oh-my-opencode-slim@latest install --no-tui
 ```
-
-## Optional Setup
-
-### MCP Integrations
-
-告诉我你希望在 OpenCode 中使用哪些软件或服务，我会按需安装并配置对应的 MCP：
-
-- **已安装的软件**：例如 ArtCraft 系列产品、Zotero，接入后可在 OpenCode 中直接使用。
-- **在线服务**：例如通过 [arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server) 搜索、下载和阅读 arXiv 论文，读取原始 LaTeX、导出引用及订阅研究主题。
-
-你只需说明需要哪些集成，我会根据项目最新说明和当前 OpenCode 配置方式完成安装。
-
-### Worth Trying
-
-- [OpenMotion](https://github.com/nexu-io/openmotion)：AI Agent 驱动的视频创作工具，支持参考视频复刻、模板创作与可视化编辑。

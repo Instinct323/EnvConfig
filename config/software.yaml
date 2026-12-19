@@ -1,43 +1,41 @@
-Essential:
+Software:
+
+  # essential
   ADrive: https://www.alipan.com/
   Google Chrome: https://www.google.com/chrome/
-  Office: https://sustech.online/service/#非官方windows套件激活服务
   WPS Office: https://www.wps.cn/
-  Zotero: https://www.zotero.org/
-
-Remote:
-  ToDesk: https://www.todesk.com/
   uuyc: https://uuyc.163.com/
 
-Tencent:
+  # tencent
   QQ: https://im.qq.com/index/
   QQ Music: https://y.qq.com/
   WeChat: https://weixin.qq.com/
   WeMeet: https://meeting.tencent.com/
 
-Programming:
+  # programming
   CUDA Toolkit: https://developer.nvidia.com/cuda-toolkit-archive   # --silent --toolkit --override --toolkitpath=<*/cuda-12.8>
-  Docker: https://www.docker.com/
   Git: https://git-scm.com/
-  # Sharelatex: https://blog.csdn.net/yitingren5764/article/details/121377630
   MiniConda: https://www.anaconda.com/docs/getting-started/miniconda/install
-  Visual Studio: https://visualstudio.microsoft.com/zh-hans/
   VSCode: https://code.visualstudio.com/
 
-File:
+  # tool
   ArtCraft: https://getartcraft.com/apps
-  Capcut: https://www.capcut.cn/
   Filee: https://filee.sh/zh-cn/
+  TickTick: https://www.dida365.com/
+  Zotero: https://www.zotero.org/
+
+  # for Windows
+  Argus: https://argustask.com/
+  Capcut: https://www.capcut.cn/
   Sequator: https://www.softpedia.com/get/Multimedia/Graphic/Graphic-Others/Sequator.shtml
   Siril: https://siril.org/
-
-Other-tools:
-  TickTick: https://www.dida365.com/
+  Visual Studio: https://visualstudio.microsoft.com/zh-hans/
   vivo Office: https://pc.vivo.com/#/
 
 
 Configuration:
 
+  # Docker: https://www.docker.com/
   Docker-daemon (/etc/docker/daemon.json):
     "registry-mirrors": [
       "https://docker.mirrors.ustc.edu.cn",
@@ -49,6 +47,8 @@ Configuration:
   Nice-fonts: [
     "Cambria Math", "Candara", "Dubai", "Footlight MT Light", "Times New Roman"
   ]
+  Office: https://sustech.online/service/#非官方windows套件激活服务
+  Sharelatex: https://blog.csdn.net/yitingren5764/article/details/121377630
 
   # VcXsrv/X0.hosts: Host IP address list
   #   docker: DISPLAY=host.docker.internal:$NUM
