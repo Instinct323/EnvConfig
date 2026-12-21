@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+  <title id="title">模糊边框：前景完整适配，背景填充裁切</title>
+  <desc id="desc">横向扩幅示例：原图完整居中，两侧用同图的模糊背景补齐。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #183b42; }
+      .title { font-size: 32px; font-weight: 700; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .small { font-size: 15px; }
+      .muted { fill: #597078; }
+      .rule { stroke: #cedbd6; fill: none; }
+      .dimension { stroke: #7c9997; stroke-width: 1.5; fill: none; }
+      .flow { stroke: #3a7d84; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#3a7d84" stroke-width="1.7"/>
+    </marker>
+    <symbol id="scene" viewBox="0 0 800 600">
+      <rect width="800" height="600" fill="#d7e9e8"/>
+      <circle cx="594" cy="145" r="56" fill="#e7b76e"/>
+      <path d="M0 356 188 135 397 383 544 231 800 402V600H0Z" fill="#769e9e"/>
+      <path d="m188 135-67 79 65-21 57 18z" fill="#f8f7ee"/>
+      <path d="M0 435 223 326 430 464 650 355 800 429V600H0Z" fill="#376b72"/>
+      <path d="M0 482Q214 439 410 488T800 490V600H0Z" fill="#a8ceca"/>
+      <path d="M0 558Q203 500 395 550T800 546" fill="none" stroke="#e1eeea" stroke-width="9"/>
+    </symbol>
+    <clipPath id="left-border"><rect width="90" height="405"/></clipPath>
+    <clipPath id="right-border"><rect x="630" width="90" height="405"/></clipPath>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="13.5"/>
+    </filter>
+    <filter id="paper-shadow" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#173c40" flood-opacity=".14"/>
+    </filter>
+    <g id="background-fill">
+      <use xlink:href="#scene" y="-67.5" width="720" height="540" filter="url(#blur)"/>
+    </g>
+    <g id="finished-image">
+      <g clip-path="url(#left-border)"><use xlink:href="#background-fill"/></g>
+      <g clip-path="url(#right-border)"><use xlink:href="#background-fill"/></g>
+      <use xlink:href="#scene" x="90" width="540" height="405"/>
+      <path d="M90 0V405M630 0V405" stroke="#fff" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="800" fill="#f6f8f7"/>
+  <g id="header">
+    <text x="48" y="58" class="title">模糊补边</text>
+    <text x="48" y="91" class="body muted">前景等比居中，完整保留。背景用同图等比铺满，居中裁切并模糊。示例尺寸单位：px。</text>
+    <path d="M48 114H1232" class="rule"/>
+  </g>
+
+  <g id="source-image" transform="translate(48 278.5)">
+    <text y="-84.5" class="heading">原图</text>
+    <text x="384" y="-84.5" text-anchor="end" class="body muted">800 × 600</text>
+    <text y="334" class="body">仅指定比例时，取能容纳原图的最小画布。</text>
+    <text y="365" class="body muted">原图比画布宽，补上下；比画布窄，补左右。</text>
+    <use xlink:href="#scene" width="384" height="288"/>
+    <rect width="384" height="288" fill="none" stroke="#a9bfba"/>
+  </g>
+
+  <path d="M453 422.5H489" class="flow"/>
+
+  <g id="result-image" transform="translate(512 220)">
+    <text y="-26" class="heading">成品</text>
+    <text x="720" y="-26" text-anchor="end" class="body muted">1600 × 900</text>
+    <rect x="-8" y="-8" width="736" height="421" rx="3" fill="#fff" filter="url(#paper-shadow)"/>
+    <use xlink:href="#finished-image"/>
+    <rect width="720" height="405" fill="none" stroke="#a9bfba"/>
+  </g>
+
+  <g id="width-guide" transform="translate(512 220)">
+    <path d="M0 429V441H90V429M90 441H630V429M630 441H720V429" class="dimension"/>
+    <text x="45" y="474" text-anchor="middle" class="heading">200</text>
+    <text x="360" y="474" text-anchor="middle" class="heading">1200</text>
+    <text x="675" y="474" text-anchor="middle" class="heading">200</text>
+    <text x="45" y="502" text-anchor="middle" class="small muted">模糊补边</text>
+    <text x="360" y="502" text-anchor="middle" class="small muted">清晰前景，不裁切</text>
+    <text x="675" y="502" text-anchor="middle" class="small muted">模糊补边</text>
+  </g>
+</svg>

@@ -1,15 +1,14 @@
 ---
 name: photo-flow
-description: Photo post-processing and layout tools. Trigger when user mentions star trails, photo puzzles, blurred borders, or photo archiving.
+description: 照片后期与排版：模糊补边、分块拼图、星轨叠加与视频。
 ---
 
 # Photo Flow
 
-Scripts in `<skill-dir>/scripts/`:
+默认保留原图和文件名。
 
-- `file_archiver.py` - Archive and organize photos
-- `make_blurred_border.py` - Add blurred borders to images
-- `star_trails_video.py` - Create star trail videos from image sequences
-- `puzzle.py` - Create photo puzzles
-
-Run with `--help` for usage details.
+| 任务 | 预期效果 |
+|---|---|
+| [模糊补边](assets/blurred-border.svg) | 保留完整原图，用模糊背景补足画幅 |
+| [分块拼图](assets/puzzle.svg) | 方形缩略图拼成主图，长图展示对应素材 |
+| [星轨叠加](references/star-trails.md) | 连拍照片叠成星轨图、帧序列或视频 |

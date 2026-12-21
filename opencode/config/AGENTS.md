@@ -10,10 +10,11 @@
 
 - compatibility: 不引入版本相关逻辑，直接弃用旧版本支持，并告知用户风险
 - config: 使用 MinerU 时，优先选择带 token 的模式；token 失效时，请用户更新
-- delegation: 尽可能将任务委派给新的 agent
 - defense: 默认用户遵守契约，避免过度校验
 - defense: 遵守接口约定，不为低概率事件添加护栏
+- delegation: 尽可能将任务委派给新的 agent
 - file: 不擅自拆分或合并文件，也不擅自变更目录结构
+- memory: 每次会话启动时，先读取 `{cwd}/.omo/MEMORY.md`，不存在则跳过。仅在用户明确要求时创建或更新该文件。
 - read: 主动用 `grep` 筛选命令输出，只保留必要信息
 
 ## Better Tools
@@ -28,10 +29,11 @@
 
 ```
 {cwd}/
-├── .omo/                # 暂存交付给用户的产物
+├── .omo/                # 交付产物与项目记忆
 │   ├── code/            # 新功能代码
 │   ├── report/          # 分析/报告
-│   └── snapshot/        # 版本快照
+│   ├── snapshot/        # 版本快照
+│   └── MEMORY.md        # 长时记忆，清理临时产物时保留
 └── runs/                # 重要产物；代码位于 runs/** 时放在代码所在目录
 ```
 
@@ -43,7 +45,7 @@
 │       └── INDEX.md     # 记录各项目目录的内容
 └── {project}/           # 每个项目一个目录
     ├── debug/           # 调试脚本和产物
-    ├── test/            # 临时护栏/测试
+    ├── test/            # 临时护栏/低价值测试
     └── verification/    # 核验脚本和结果
 ```
 
@@ -52,7 +54,7 @@
 - 长代码按逻辑分块，块之间用空行分隔，每块至少 3 行
 - CMake、CSS：使用 2 空格缩进，tab 宽度为 2
 - JSON：tab 宽度为 2；对象、数组超过行宽时按需换行
-- Markdown：使用 2 空格缩进，长文本不自动硬换行
+- Markdown：2 空格缩进，长文本不硬换行；行内公式用 `$...$`，块级公式用 `$$...$$`
 - Python：编写、修改或审查 Python 代码时使用 `python-conventions` skill
 - Shell：运行 ShellCheck，修复 `error` 级问题，忽略 `SC2086` 和 `SC2164`
 

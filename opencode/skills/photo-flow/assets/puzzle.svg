@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+  <title id="title">分块拼图：缩略图看全景，长图看细节</title>
+  <desc id="desc">左侧为拼图网格，中间展开第一张长图，右侧标注间距和居中规则。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #183b42; }
+      .title { font-size: 32px; font-weight: 700; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .small { font-size: 15px; }
+      .muted { fill: #597078; }
+      .rule { stroke: #cedbd6; fill: none; }
+      .dimension { stroke: #7c9997; stroke-width: 1.5; fill: none; }
+      .value { font-size: 27px; font-weight: 700; fill: #257e84; }
+      .num, .num text { font-family: "DejaVu Sans Mono", monospace; font-size: 18px; font-weight: 700; fill: #fff; }
+    </style>
+    <symbol id="scene" viewBox="0 0 900 600">
+      <rect width="900" height="600" fill="#d7e9e8"/>
+      <circle cx="700" cy="130" r="57" fill="#e7b76e"/>
+      <path d="M0 381 235 110 482 401 660 234 900 416V600H0Z" fill="#769e9e"/>
+      <path d="m235 110-70 81 68-22 59 20z" fill="#f8f7ee"/>
+      <path d="M0 446 240 328 499 475 740 367 900 443V600H0Z" fill="#376b72"/>
+      <path d="M0 509Q240 456 460 505T900 512V600H0Z" fill="#a8ceca"/>
+      <path d="M0 566Q235 516 455 559T900 560" fill="none" stroke="#e1eeea" stroke-width="9"/>
+    </symbol>
+    <symbol id="material-a" viewBox="0 0 228 90">
+      <rect width="228" height="90" fill="#e7d4b6"/>
+      <path d="M0 90 70 13 141 90 186 40 228 90Z" fill="#ba8660"/>
+      <circle cx="175" cy="23" r="13" fill="#fbf4dd"/>
+    </symbol>
+    <symbol id="material-b" viewBox="0 0 266 70">
+      <rect width="266" height="70" fill="#cbd9d1"/>
+      <path d="M0 35Q65 8 132 35T266 31V70H0Z" fill="#79a3a0"/>
+      <path d="M0 56Q65 29 132 56T266 52" fill="none" stroke="#e6efe7" stroke-width="5"/>
+    </symbol>
+    <symbol id="material-c" viewBox="0 0 266 70">
+      <rect width="266" height="70" fill="#dce2d6"/>
+      <circle cx="211" cy="18" r="12" fill="#f4dc9d"/>
+      <path d="M0 70 39 24 76 70 129 10 184 70 219 35 266 70Z" fill="#7c9780"/>
+      <path d="M0 58Q81 40 147 62T266 58V70H0Z" fill="#4d766c"/>
+    </symbol>
+    <clipPath id="tile-clip"><rect width="300" height="300"/></clipPath>
+    <symbol id="tile-one" viewBox="0 0 300 300">
+      <g clip-path="url(#tile-clip)">
+        <use xlink:href="#scene" width="900" height="600"/>
+      </g>
+    </symbol>
+    <g id="active-badge">
+      <circle r="17" fill="#257e84"/>
+      <text y="6" text-anchor="middle" class="num">1</text>
+    </g>
+    <g id="page-dot"><circle r="14" fill="#789393"/></g>
+    <g id="material-label">
+      <rect width="24" height="21" rx="3" fill="#fff" opacity=".92"/>
+    </g>
+    <pattern id="extra-padding-pattern" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fbf1d9"/>
+      <path d="M-2 2 2-2M0 8 8 0M6 10 10 6" stroke="#d7b872" stroke-opacity=".45"/>
+    </pattern>
+    <filter id="paper-shadow" x="-20%" y="-10%" width="140%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#173c40" flood-opacity=".12"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="800" fill="#f6f8f7"/>
+  <g id="header">
+    <text x="48" y="58" class="title">分块拼图</text>
+    <text x="48" y="91" class="body muted">每格一张长图，网格宽高比与主图一致。以 2 行 3 列、共 6 张为例。</text>
+    <path d="M48 114H1232" class="rule"/>
+  </g>
+
+  <g id="thumbnail-grid" transform="translate(48 273)">
+    <text y="-111" class="heading">缩略图网格</text>
+    <text y="-80" class="body muted">长图居中方裁后，按页序逐行拼出主图。</text>
+    <use xlink:href="#scene" width="480" height="320"/>
+    <path d="M160 0H480V320H0V160H160Z" fill="#fff" opacity=".2"/>
+    <path d="M160 0V320M320 0V320M0 160H480" stroke="#fff" stroke-width="3"/>
+    <rect width="480" height="320" fill="none" stroke="#a9bfba"/>
+    <rect width="160" height="160" fill="none" stroke="#257e84" stroke-width="3"/>
+    <use xlink:href="#active-badge" x="24" y="24"/>
+    <g class="num" text-anchor="middle">
+      <use xlink:href="#page-dot" x="184" y="24"/><text x="184" y="30">2</text>
+      <use xlink:href="#page-dot" x="344" y="24"/><text x="344" y="30">3</text>
+      <use xlink:href="#page-dot" x="24" y="184"/><text x="24" y="190">4</text>
+      <use xlink:href="#page-dot" x="184" y="184"/><text x="184" y="190">5</text>
+      <use xlink:href="#page-dot" x="344" y="184"/><text x="344" y="190">6</text>
+    </g>
+    <text y="361" class="body">主图块为满宽正方形，始终位于长图正中央。</text>
+    <text y="392" class="body muted">素材等比缩放。无素材时只输出主图块。</text>
+    <text y="423" class="small muted">数字和字母仅作图解标识。</text>
+  </g>
+
+  <g id="finished-page" transform="translate(640 164)">
+    <text y="-18" class="heading">第 1 张长图</text>
+    <rect id="page-paper" width="280" height="616" fill="#fff" filter="url(#paper-shadow)"/>
+    <rect width="280" height="616" fill="none" stroke="#a9bfba"/>
+    <rect id="short-side-extra" y="7" width="280" height="42" fill="url(#extra-padding-pattern)"/>
+    <path d="M-10 7H-18V49H-10" class="dimension"/>
+    <text x="-28" y="34" text-anchor="end" class="small muted">额外补白</text>
+    <g id="upper-material">
+      <use id="material-a-image" xlink:href="#material-a" x="7" y="49" width="266" height="105"/>
+      <g transform="translate(12 54)">
+        <use xlink:href="#material-label"/><text x="12" y="16" text-anchor="middle" class="small">A</text>
+      </g>
+    </g>
+    <g id="matched-tile" transform="translate(0 168)">
+      <use xlink:href="#tile-one" width="280" height="280"/>
+      <rect width="280" height="280" fill="none" stroke="#257e84" stroke-width="3"/>
+      <use xlink:href="#active-badge" x="24" y="24"/>
+    </g>
+    <g id="lower-material">
+      <use id="material-b-image" xlink:href="#material-b" x="7" y="462" width="266" height="70"/>
+      <g transform="translate(12 467)">
+        <use xlink:href="#material-label"/><text x="12" y="16" text-anchor="middle" class="small">B</text>
+      </g>
+      <use id="material-c-image" xlink:href="#material-c" x="7" y="539" width="266" height="70"/>
+      <g transform="translate(12 544)">
+        <use xlink:href="#material-label"/><text x="12" y="16" text-anchor="middle" class="small">C</text>
+      </g>
+    </g>
+    <path d="M288 0H302M288 7H302M296 0V7M288 609H302M288 616H302M296 609V616" class="dimension"/>
+    <text x="304" y="9" class="small muted">2.5%</text>
+    <text x="304" y="618" class="small muted">2.5%</text>
+  </g>
+
+  <g id="spacing-guide" transform="translate(988 164)">
+    <text class="heading">间距比例</text>
+    <text y="31" class="body muted">均以长图宽度为基准</text>
+    <path d="M0 55H244" class="rule"/>
+    <text y="92" class="heading">素材与主图</text>
+    <text y="132" class="body muted">间隙</text>
+    <text x="244" y="135" text-anchor="end" class="value">5%</text>
+    <path d="M0 167H244" class="rule"/>
+    <text y="208" class="heading">基础留白</text>
+    <text x="244" y="211" text-anchor="end" class="value">2.5%</text>
+    <text y="244" class="body muted">素材左右、素材之间</text>
+    <text y="272" class="body muted">最外侧素材与上下边界</text>
+    <path d="M0 305H244" class="rule"/>
+    <text y="348" class="heading">按原序选最优切点</text>
+    <text y="381" class="body muted">计入间距，选取使较高一侧</text>
+    <text y="409" class="body muted">高度最小的切点。仅在较短侧</text>
+    <text y="437" class="body muted">最外端补白，直至两侧等高。</text>
+    <rect y="464" width="16" height="16" fill="url(#extra-padding-pattern)" stroke="#d7b872"/>
+    <text x="26" y="477" class="small muted">额外补白，不属于基础留白</text>
+  </g>
+</svg>
