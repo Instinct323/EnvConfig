@@ -5,10 +5,6 @@
     "@slkiser/opencode-quota"
   ],
   "commands": {
-    "cut": {
-      "description": "分析可删减代码，保留核心功能",
-      "template": "分析 $ARGUMENTS，按优先级列出可删减的代码及方案。保留核心功能，效果相似即可，无需复刻。仅提出建议，不修改代码。"
-    },
     "myconfig": {
       "description": "按照 EnvConfig 仓库指南配置 OpenCode 环境",
       "template": "将仓库 https://github.com/Instinct323/EnvConfig.git 克隆到 /tmp/opencode/ 下新建的独立临时目录，阅读并按照其中的 opencode/config-guide.md 配置当前环境。配置完成后删除本次克隆的临时目录，并汇报配置与验证结果。"
@@ -17,13 +13,21 @@
       "description": "实测定位性能瓶颈，优化代码性能",
       "template": "优化 $ARGUMENTS 的代码性能。\n先建立基准并实测定位瓶颈，再针对主要耗时或资源开销优化，避免凭猜测改写。优先采用简单、可维护的方案，必要时复用成熟库。\n运行相关测试，在相同条件下对比优化前后的基准结果，汇报改动、测试结果、性能实测值及变化幅度；若无法实测，明确说明限制，不声称性能提升。"
     },
+    "plan-cut": {
+      "description": "规划代码删减，保留核心功能",
+      "template": "咨询 oracle 分析 $ARGUMENTS，按优先级列出可删减的代码及方案。保留核心功能和必要的安全边界，效果相似即可，无需复刻。不负责清理测试或临时护栏。"
+    },
+    "plan-refact": {
+      "description": "规划代码结构重构，提升可读性和可维护性",
+      "template": "咨询 oracle 分析 $ARGUMENTS，制定保持现有行为和接口契约的重构计划。\n梳理参数与调用关系，识别冗余参数、转发层、重复逻辑和重复校验；保留外部输入及安全边界校验。优先复用现有库，避免过度抽象和无关改写。\n按优先级列出问题、具体改法及影响，并说明相关验证方式。"
+    },
     "ppt-copy": {
       "description": "编写或润色简洁自然的 PPT 文案",
       "template": "接下来的对话中，编写或润色适合直接放入 PPT 的文案：用语简洁自然，允许易懂的符号和缩写；标题突出观点，同级条目结构平行，每条聚焦一个要点。"
     },
-    "refact": {
-      "description": "精简代码结构，提升可读性和可维护性",
-      "template": "重构 $ARGUMENTS，保持现有行为和接口契约。\n梳理参数与调用关系，删去冗余参数、转发层、重复逻辑和重复校验；保留外部输入与安全边界校验。优先复用现有库，避免过度抽象和无关改写。\n运行相关测试，汇报重构要点与验证结果。"
+    "pre-commit": {
+      "description": "并行检查准则遵循情况，清理临时护栏和低价值测试",
+      "template": "对 $ARGUMENTS 指定的范围（默认当前待提交改动），并行委派两个 explorer：\n1. 检查变更是否符合适用的全局和局部 AGENTS.md。\n2. 检查低价值测试和临时护栏，提出清理建议。\n根据建议清理后，委派第 3 个 explorer 对仓库进行提交前检查。汇总结果并验证；不执行提交。"
     }
   },
   "compaction": {
@@ -48,12 +52,12 @@
     {"action": "read", "resource": "~/.paseo/paseo-attachments/*", "effect": "allow"}
   ],
   "policies": [
-    {"action": "tool.use", "resource": "shell:git add *", "effect": "deny"},
-    {"action": "tool.use", "resource": "shell:git checkout *", "effect": "deny"},
-    {"action": "tool.use", "resource": "shell:git clean *", "effect": "deny"},
-    {"action": "tool.use", "resource": "shell:git commit *", "effect": "deny"},
-    {"action": "tool.use", "resource": "shell:git reset *", "effect": "deny"},
-    {"action": "tool.use", "resource": "shell:git restore *", "effect": "deny"},
-    {"action": "tool.use", "resource": "shell:git stash *", "effect": "deny"}
+    {"action": "tool.use", "resource": "shell:git add *", "effect": "ask"},
+    {"action": "tool.use", "resource": "shell:git checkout *", "effect": "ask"},
+    {"action": "tool.use", "resource": "shell:git clean *", "effect": "ask"},
+    {"action": "tool.use", "resource": "shell:git commit *", "effect": "ask"},
+    {"action": "tool.use", "resource": "shell:git reset *", "effect": "ask"},
+    {"action": "tool.use", "resource": "shell:git restore *", "effect": "ask"},
+    {"action": "tool.use", "resource": "shell:git stash *", "effect": "ask"}
   ]
 }

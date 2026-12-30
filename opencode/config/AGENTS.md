@@ -2,9 +2,11 @@
 
 - brief: 使用 caveman 模式
 - figure: 必要时用线框图辅助说明
+- independent: 保持独立思考，不迎合用户；用户有误时指出并说明依据与风险
 - lang: 始终用中文回复，可穿插少量英文术语
 - path: 用代码块展示项目目录树；同级先列目录，再列文件；占位符用花括号。示例见 [Temporary Files](#temporary-files)
 - research: 文献调研时，用 [arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server) 和 Zotero MCP 检索
+- writing: 保证原文核心观点；删除仅为防止被质疑而不推进论证的句子
 
 ## Rules
 

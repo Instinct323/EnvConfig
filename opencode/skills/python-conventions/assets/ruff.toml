@@ -1,0 +1,43 @@
+line-length = 150
+target-version = "py38"
+
+[lint]
+preview = true
+extend-select = [
+    "B", "C4", "D",
+    "indentation-with-invalid-multiple", "missing-blank-lines-before-top-level-definition", "line-too-long",
+    "I", "PERF", "PT", "Q", "S", "SIM", "UP",
+]
+ignore = [
+    "mutable-parameter-default", "function-call-in-parameter-default", "setattr-with-constant", "useless-expression",
+    "no-explicit-stacklevel", "raise-without-from-inside-except", "zip-without-explicit-strict",
+    "catch-exception-or-base-exception",
+    "unnecessary-collection-call", "unnecessary-map",
+    "undocumented-public-module", "undocumented-public-class", "undocumented-public-method", "undocumented-public-function",
+    "undocumented-public-package", "undocumented-magic-method", "undocumented-public-nested-class", "undocumented-public-init",
+    "incorrect-blank-line-before-class-docstring", "incorrect-blank-line-after-class-docstring",
+    "incorrect-blank-line-after-docstring-summary", "whitespace-around-docstring-text",
+    "multiline-docstring-summary-on-separate-line", "escape-sequence-in-docstring",
+    "docstring-summary-without-period", "non-imperative-docstring-summary",
+    "docstring-summary-without-terminal-punctuation",
+    "multiple-statements-on-one-line-colon", "bare-except", "lambda-assignment",
+    "executable-file-without-shebang", "numpy-legacy-random", "try-except-in-loop",
+    "pytest-raises-too-broad", "redundant-numeric-union",
+    "mutable-class-default", "implicit-optional", "quadratic-list-summation", "unused-unpacked-variable",
+    "hardcoded-temp-file", "request-without-timeout", "suspicious-pickle-usage", "eval",
+    "suspicious-non-cryptographic-random-usage", "suspicious-pickle-import", "suspicious-subprocess-import",
+    "subprocess-without-shell-equals-true",
+    "suppressible-exception", "unspecified-encoding", "type-check-without-type-error",
+    "quoted-annotation", "non-pep604-annotation-optional", "context-manager-iterator", "fallible-context-manager",
+]
+
+[lint.per-file-ignores]
+"test/**" = ["assert"]
+
+[lint.flake8-quotes]
+docstring-quotes = "double"
+inline-quotes = "double"
+
+[format]
+exclude = ["**"]
+quote-style = "double"

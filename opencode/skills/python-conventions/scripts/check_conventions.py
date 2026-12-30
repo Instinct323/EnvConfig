@@ -7,6 +7,21 @@ FUNCTION_NODES = (ast.FunctionDef, ast.AsyncFunctionDef)
 DOCSTRING_NODES = (ast.Module, ast.ClassDef) + FUNCTION_NODES
 
 
+def resolve_paths(paths: "list[str]") -> "list[Path]":
+    """ Resolve files, directories, and glob patterns into a deduplicated file list. """
+    files = set()
+    for pattern in paths:
+        path = Path(pattern)
+        root = Path(path.anchor) if path.is_absolute() else Path()
+        matches = [path] if path.exists() else root.glob(str(path.relative_to(root)))
+        for match in matches:
+            if match.is_dir():
+                files.update(p for p in match.rglob("*") if p.is_file())
+            elif match.is_file():
+                files.add(match)
+    return sorted(files)
+
+
 def _is_none(node):
     """ 判断节点是否为字面量 None。 """
     return isinstance(node, ast.Constant) and node.value is None
@@ -76,6 +91,21 @@ def rule_type_checking(node, source):
         yield node.lineno, "不使用 if TYPE_CHECKING 分支"
 
 
+def rule_module_docstring(node, source):
+    if not isinstance(node, ast.Module) or ast.get_docstring(node, clean=False) is None: return
+    for statement in node.body:
+        if not isinstance(statement, ast.If): continue
+        test = statement.test
+        if not isinstance(test, ast.Compare) or len(test.ops) != 1 or not isinstance(test.ops[0], ast.Eq): continue
+        left, right = test.left, test.comparators[0]
+        if (
+            isinstance(left, ast.Name) and left.id == "__name__"
+            and isinstance(right, ast.Constant) and right.value == "__main__"
+        ):
+            return
+    yield node.body[0].lineno, '仅含顶层 if __name__ == "__main__" 入口的文件允许模块 docstring'
+
+
 RULES = {
     "PC001": rule_main,
     "PC002": rule_keyword_only,
@@ -83,6 +113,7 @@ RULES = {
     "PC004": rule_none_default,
     "PC005": rule_docstring,
     "PC006": rule_type_checking,
+    "PC007": rule_module_docstring,
 }
 
 
@@ -97,16 +128,15 @@ def check_source(source, filename):
 
 
 def check_paths(paths):
-    """ 检查文件或递归目录；返回诊断数，读取及语法错误也计入。 """
-    files = set()
-    for path in paths:
-        if path.is_dir():
-            files.update(path.rglob("*.py"))
-        else:
-            files.add(path)
+    """ 检查文件、递归目录或 glob；返回诊断数，读取及语法错误也计入。 """
+    explicit = {Path(path) for path in paths if Path(path).is_file()}
+    files = [path for path in resolve_paths(paths) if path.suffix == ".py" or path in explicit]
+    if not files:
+        print("PC000 未匹配到可检查的 Python 文件")
+        return 1
 
     count = 0
-    for path in sorted(files):
+    for path in files:
         try:
             with tokenize.open(path) as stream:
                 issues = check_source(stream.read(), path)
@@ -120,6 +150,6 @@ def check_paths(paths):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("paths", nargs="+", type=Path, help="Python 文件或递归检查的目录")
+    parser.add_argument("paths", nargs="+", help="文件、递归检查的目录或带引号的 glob，可指定多个")
     arguments = parser.parse_args()
     raise SystemExit(1 if check_paths(arguments.paths) else 0)
