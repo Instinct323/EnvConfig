@@ -110,8 +110,6 @@ class JsonFormatter:
         line = prefix + flat + suffix
         if len(line) <= self.args.line_width: return line
         container = isinstance(value, dict) and bool(value["entries"])
-        if prefix != indentation and (not container or len(prefix + value["opening"]) > self.args.line_width):
-            return prefix.rstrip() + "\n" + self.render(value, level + 1, indentation + "  ", suffix)
         if not container: return line
         lines = [prefix + value["opening"]]
         for index, entry in enumerate(value["entries"]):
