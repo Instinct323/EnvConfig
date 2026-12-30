@@ -27,6 +27,12 @@ def nonnegative(value: str) -> int:
     return number
 
 
+def positive(value: str) -> int:
+    number = int(value)
+    if number <= 0: raise argparse.ArgumentTypeError("must be a positive integer")
+    return number
+
+
 def resolve_paths(paths: "list[str]") -> "list[Path]":
     """ Resolve files, directories, and glob patterns into a deduplicated file list. """
     files = set()
@@ -58,66 +64,78 @@ class JsonFormatter:
         self.args = args
 
     def format(self, text: str, jsonc: bool = False) -> str:
-        tokens, cleaned, position = [], [], 0
+        tokens, has_comments, position = [], False, 0
         while position < len(text):
             token = TOKEN.match(text, position)
             if not token: raise ValueError(f"Invalid JSON syntax at character {position + 1}")
-            if token.lastgroup == "comment" and not jsonc: raise ValueError("JSON does not support comments; use .jsonc")
+            if token.lastgroup == "comment":
+                if not jsonc: raise ValueError("JSON does not support comments; use .jsonc")
+                has_comments = True
             tokens.append(token)
-            # Replace comments with spaces only in the validation copy; preserve the source and token separators.
-            cleaned.append(" " if token.lastgroup == "comment" else token.group())
             position = token.end()
-        json.loads("".join(cleaned))
+        # Only comment-bearing inputs need a validation copy; each comment becomes one space.
+        json.loads("".join(" " if token.lastgroup == "comment" else token.group() for token in tokens) if has_comments else text)
 
-        # Push closed containers as complete fragments; propagate comment flags to preserve comment layout.
-        stack = [{"opening": "", "parts": [], "comment": False}]
+        # Preserve comment-bearing JSONC layouts rather than risk moving line comments.
+        if has_comments:
+            return "".join(number_text(token.group(), self.args.precision) if token.lastgroup == "number" else token.group() for token in tokens)
+
+        stack = [{"opening": "", "entries": [[]]}]
         for token in tokens:
+            if token.lastgroup == "space": continue
             value = token.group()
             if value in ("[", "{"):
-                stack.append({"opening": value, "parts": [], "comment": False})
+                stack.append({"opening": value, "entries": [[]]})
+                continue
+            if value == ",":
+                stack[-1]["entries"].append([])
                 continue
             if value in ("]", "}"):
                 frame = stack.pop()
-                value = frame["opening"] + "".join(frame["parts"]) + value
-                if frame["opening"] == "[" and not frame["comment"]:
-                    value = self.array(frame["parts"], len(stack) - 1)
-                stack[-1]["comment"] |= frame["comment"]
+                if frame["entries"] == [[]]: frame["entries"] = []
+                flat_entries = []
+                for entry in frame["entries"]:
+                    parts = [part["flat"] if isinstance(part, dict) else ": " if part == ":" else part for part in entry]
+                    flat_entries.append("".join(parts))
+                frame["flat"] = frame["opening"] + ", ".join(flat_entries) + value
+                value = frame
             elif token.lastgroup == "number":
                 value = number_text(value, self.args.precision)
-            elif token.lastgroup == "comment":
-                stack[-1]["comment"] = True
-            stack[-1]["parts"].append(value)
-        return "".join(stack[0]["parts"])
+            stack[-1]["entries"][-1].append(value)
+        return self.render(stack[0]["entries"][0][0], 0, "", "") + ("\n" if text.endswith("\n") else "")
 
-    def array(self, parts: list, depth: int) -> str:
-        entries = [[]]
-        for part in parts:
-            if part == ",":
-                entries.append([])
-            else:
-                entries[-1].append(part)
-        entries = ["".join(entry).strip() for entry in entries]
-        if entries == [""]: return "[]"
-        if len(entries) <= self.args.inline_list_length and all("\n" not in entry and "\r" not in entry for entry in entries):
-            return "[" + ", ".join(entries) + "]"
-        indentation = "  " * depth
-        return "[\n" + indentation + "  " + (",\n" + indentation + "  ").join(entries) + "\n" + indentation + "]"
+    def render(self, value, level: int, prefix: str, suffix: str) -> str:
+        indentation = "  " * level
+        flat = value["flat"] if isinstance(value, dict) else value
+        line = prefix + flat + suffix
+        if len(line) <= self.args.line_width: return line
+        container = isinstance(value, dict) and bool(value["entries"])
+        if prefix != indentation and (not container or len(prefix + value["opening"]) > self.args.line_width):
+            return prefix.rstrip() + "\n" + self.render(value, level + 1, indentation + "  ", suffix)
+        if not container: return line
+        lines = [prefix + value["opening"]]
+        for index, entry in enumerate(value["entries"]):
+            key = entry[0] + ": " if value["opening"] == "{" else ""
+            comma = "," if index + 1 < len(value["entries"]) else ""
+            lines.append(self.render(entry[-1], level + 1, indentation + "  " + key, comma))
+        lines.append(indentation + ("}" if value["opening"] == "{" else "]") + suffix)
+        return "\n".join(lines)
 
 
 class YamlFormatter:
-    
+
     def __init__(self, args: argparse.Namespace):
         self.args = args
 
     def format(self, text: str) -> str:
         if yaml is None: raise ValueError("YAML requires PyYAML; install PyYAML or run with uv run --with pyyaml python")
         documents = list(yaml.safe_load_all(text))
-        key_ids, visited = set(), set()
+        key_ids, key_visited = set(), set()
 
         def collect_keys(value):
-            if not isinstance(value, (dict, list)) or id(value) in visited: return
-            visited.add(id(value))
-            if isinstance(value, dict): key_ids.update(id(key) for key in value)
+            if not isinstance(value, (dict, list)) or id(value) in key_visited: return
+            key_visited.add(id(value))
+            if isinstance(value, dict): key_ids.update(id(key) for key in value if isinstance(key, float))
             for child in value.values() if isinstance(value, dict) else value: collect_keys(child)
 
         if not self.args.round_keys:
@@ -132,21 +150,44 @@ class YamlFormatter:
             tag = "float" if "." in formatted else "int"
             return dumper.represent_scalar("tag:yaml.org,2002:" + tag, formatted)
 
-        def represent_list(dumper, value):
-            node = yaml.SafeDumper.represent_list(dumper, value)
-            node.flow_style = len(value) <= self.args.inline_list_length
-            return node
-
         Dumper.add_representer(float, represent_float)
-        Dumper.add_representer(list, represent_list)
-        return yaml.dump_all(documents, Dumper=Dumper, allow_unicode=True, sort_keys=False, default_flow_style=False, width=sys.maxsize)
+        nodes = [
+            Dumper(None, sort_keys=False, default_flow_style=False).represent_data(document)
+            for document in documents
+        ]
+        candidates, node_visited = [], set()
+
+        def visit(node):
+            if isinstance(node, yaml.ScalarNode) or id(node) in node_visited: return
+            node_visited.add(id(node))
+            children = [child for pair in node.value for child in pair] if isinstance(node, yaml.MappingNode) else node.value
+            for child in children: visit(child)
+            if isinstance(node, yaml.SequenceNode) and node.value: candidates.append(node)
+
+        for node in nodes: visit(node)
+
+        def emit() -> str:
+            return yaml.serialize_all(nodes, Dumper=Dumper, allow_unicode=True, width=sys.maxsize)
+
+        output = emit()
+        unavoidable = {line for line in output.splitlines() if len(line) > self.args.line_width}
+        for node in candidates:
+            if any(isinstance(child, (yaml.MappingNode, yaml.SequenceNode)) and child.value and not child.flow_style for child in node.value):
+                continue
+            node.flow_style = True
+            candidate = emit()
+            if all(len(line) <= self.args.line_width or line in unavoidable for line in candidate.splitlines()):
+                output = candidate
+            else:
+                node.flow_style = False
+        return output
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Format JSON/JSONC/YAML files from files, directories, and glob patterns")
     parser.add_argument("paths", nargs="+", help="one or more files, directories, or quoted glob patterns; directories are recursive")
     parser.add_argument("--precision", type=nonnegative, required=True, help="maximum decimal places; round half to even")
-    parser.add_argument("--inline-list-length", type=nonnegative, required=True, help="maximum elements per inline list, not characters")
+    parser.add_argument("--line-width", type=positive, required=True, help="maximum Unicode characters per line, including indentation")
     parser.add_argument("--in-place", action="store_true", help="overwrite files; default: print to standard output")
     parser.add_argument("--round-keys", action="store_true", help="also round YAML float keys; default: preserve keys and shared alias values")
     args = parser.parse_args()
