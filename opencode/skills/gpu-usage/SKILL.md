@@ -5,11 +5,16 @@ description: Use for Linux NVIDIA GPU monitoring and per-user usage-pattern anal
 
 # GPU Usage
 
-Run `scripts/gpu_usage.py` locally; requires `nvidia-smi` on PATH.
+Run `scripts/gpu_usage.py` on each Linux NVIDIA server; use `--help` for options. `--frequency` is samples per day; `0` samples once. Data defaults to `~/.local/state/gpu-usage/`; never replace `sample/.lock`.
 
-- `--data-dir`: `~/.local/state/gpu-usage/`; `--interval`: days, default `0.002`, `0` samples once; `--retention`: days, default `10`.
-- `--min-memory`: finite nonnegative GB, default `1`; **1 GB = 1024 MiB**, strict `>` per process per GPU before aggregation or rounding.
-- JSON: `gpus` positions are GPU indices (`null` gaps); cards contain `utilization` (%), `memory_used` (GB), and `users: {username: memory_used_GB}`. Per card/user, sum qualifying raw MiB then `round(total_MiB / 1024, 3)`; other metrics use `round(value, 3)`. No other fields are stored.
-- One UTC-named JSON/sample; retrieve servers into separate directories. Same-directory instances share a lifetime lock; never replace `.sample.lock`. **Incompatible format:** users were a process list; older metrics used strings/MiB. Old files are not migrated; normalize before combining.
-- GPU/process failures yield `gpus: null` / `users: null`; unavailable metrics are `null`, diagnostics go to stderr. Successful empty users are `{}`. Lookup failures use reserved key `<unknown>`; a real namesake would share the bucket. Empty users do not imply idle: low-memory, unknown-memory, or unmapped processes may be absent.
-- Analyze by server/card/user and filename UTC time; interval/threshold come from deployment configuration. Estimate GPU-hours as distinct cards/user/snapshot * interval (days) * 24, not runtime or per-user utilization. Do not extrapolate single shots or gaps; short jobs, permissions, containers, and changing card indices limit coverage.
+For visualization, install `numpy` and `matplotlib` on each server and run locally:
+
+```bash
+python scripts/visualize.py
+```
+
+Download each server's `visualize.jpg` after rendering.
+
+`metadata.json` maps GPU indices to `uuid`, `name`, and `memory_total`. In UTC-named samples, `gpus` positions are GPU indices; each card maps `__all__` to total used memory and usernames to per-user memory. Values are GB (1024 MiB); only per-card user sums strictly above `--min-memory` are recorded. `<unknown>` is an unresolved username; `null` is unavailable data.
+
+The chart shows GPU memory / GPU capacity and reported user memory / total server GPU capacity. Missing users do not imply zero usage. Blocks extend to the next sample as a display assumption, not a measurement; metadata does not verify historical GPU-index mappings. Memory occupancy is not compute utilization.

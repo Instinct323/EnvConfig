@@ -54,6 +54,11 @@ def rule_none_return(node, source):
 
 
 def rule_none_default(node, source):
+    if isinstance(node, ast.AnnAssign):
+        if _is_none(node.value) and _has_none_union(node.annotation):
+            yield node.lineno, "赋值 None 时移除注解中的 | None"
+        return
+
     if not isinstance(node, FUNCTION_NODES): return
     positional = node.args.posonlyargs + node.args.args
     defaults = node.args.defaults

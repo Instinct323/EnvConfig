@@ -32,7 +32,7 @@ ignore = [
 ]
 
 [lint.per-file-ignores]
-"test/**" = ["assert"]
+"**/test/**" = ["assert"]
 
 [lint.flake8-quotes]
 docstring-quotes = "double"
